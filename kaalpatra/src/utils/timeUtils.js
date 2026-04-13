@@ -60,3 +60,32 @@ export const getTimeRemaining = (unlockAt) => {
     return 'Less than a minute';
   }
 };
+
+/**
+ * Get detailed time remaining for live countdown widgets
+ * @param {string} unlockAt - ISO timestamp when message unlocks
+ * @returns {Object} { days, hours, minutes, seconds, isUnlocked }
+ */
+export const getDetailedTimeRemaining = (unlockAt) => {
+  const now = new Date().getTime();
+  const unlockTime = new Date(unlockAt).getTime();
+  const diff = unlockTime - now;
+
+  if (diff <= 0) {
+    return { days: 0, hours: 0, minutes: 0, seconds: 0, isUnlocked: true };
+  }
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+  const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+  return { 
+    days, 
+    hours, 
+    minutes, 
+    seconds, 
+    isUnlocked: false 
+  };
+};
+

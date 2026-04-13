@@ -1,4 +1,6 @@
-/* Global Styles - Dark Theme for KaalPatra */
+/* Global Styles - Premium Dark Theme */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;700&display=swap');
 
 * {
   margin: 0;
@@ -7,67 +9,91 @@
 }
 
 :root {
-  /* Dark Theme Colors */
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #2a2a2a;
-  --text-primary: #e0e0e0;
-  --text-secondary: #b0b0b0;
-  --text-muted: #888;
-  --accent-blue: #6b8afd;
-  --accent-purple: #8b6bfd;
-  --accent-orange: #ff9800;
-  --accent-green: #4caf50;
-  --border-color: #404040;
+  --bg-base: #0f1115;
+  --bg-surface: #1a1d24;
+  --bg-surface-hover: #222630;
+  --bg-elevated: #282c38;
+  
+  --text-primary: #f0f2f5;
+  --text-secondary: #a1a3a8;
+  --text-muted: #62656d;
+  
+  --border-subtle: #2d313c;
+  --border-strong: #3b404d;
+  
+  --brand-primary: #e63946; /* A harsh, confronting red */
+  --brand-secondary: #1d3557;
+  
+  --success: #2a9d8f;
+  --danger: #e63946;
+  --warning: #f4a261;
+  --info: #457b9d;
+  
+  --glow-danger: rgba(230, 57, 70, 0.4);
+  --glow-success: rgba(42, 157, 143, 0.4);
 }
 
 body {
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-color: var(--bg-primary);
+  font-family: 'Inter', -apple-system, sans-serif;
+  background-color: var(--bg-base);
   color: var(--text-primary);
   line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
 }
 
-code {
-  font-family: 'Courier New', Courier, monospace;
-  background: var(--bg-secondary);
-  padding: 0.2rem 0.4rem;
-  border-radius: 4px;
-  font-size: 0.9em;
+#root {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: var(--text-primary);
+  text-decoration: none;
 }
 
 button {
   font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: transparent;
 }
 
-/* Scrollbar Styling */
-::-webkit-scrollbar {
-  width: 10px;
+input, textarea, select {
+  font-family: inherit;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
-::-webkit-scrollbar-track {
-  background: var(--bg-primary);
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: var(--text-secondary);
+  box-shadow: 0 0 0 2px rgba(161, 163, 168, 0.2);
 }
 
-::-webkit-scrollbar-thumb {
-  background: var(--bg-secondary);
-  border-radius: 5px;
+/* Glass panel utility */
+.glass-panel {
+  background: rgba(26, 29, 36, 0.6);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #404040;
-}
-
-/* Selection */
-::selection {
-  background: var(--accent-blue);
-  color: white;
-}
-
-/* Focus styles */
-*:focus {
-  outline-color: var(--accent-blue);
-}
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-base); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
