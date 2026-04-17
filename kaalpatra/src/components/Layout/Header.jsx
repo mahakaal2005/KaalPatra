@@ -1,8 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
+import PropTypes from 'prop-types';
 import './Header.css';
 
-const Header = () => {
+const Header = ({ theme, toggleTheme }) => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
 
@@ -30,11 +31,19 @@ const Header = () => {
       </nav>
 
       <div className="header-user">
+        <button onClick={toggleTheme} className="btn-theme-toggle" aria-label="Toggle Theme">
+          {theme === 'dark' ? '☀️' : '🌙'}
+        </button>
         <span className="user-email">{user?.email}</span>
         <button onClick={handleLogout} className="btn-logout">Sign Out</button>
       </div>
     </header>
   );
+};
+
+Header.propTypes = {
+  theme: PropTypes.string.isRequired,
+  toggleTheme: PropTypes.func.isRequired,
 };
 
 export default Header;

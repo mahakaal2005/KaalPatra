@@ -48,12 +48,24 @@
 .header-user {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .user-email {
-  font-size: 0.875rem;
-  color: var(--text-muted);
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.btn-theme-toggle {
+  font-size: 1.25rem;
+  opacity: 0.6;
+  transition: opacity 0.2s, transform 0.2s;
+  padding: 0.25rem;
+}
+
+.btn-theme-toggle:hover {
+  opacity: 1;
+  transform: scale(1.1);
 }
 
 .btn-logout {

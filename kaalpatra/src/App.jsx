@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 import { useAuth } from './context/AuthContext';
 import Header from './components/Layout/Header';
@@ -29,10 +30,23 @@ const PublicRoute = ({ children }) => {
 
 function App() {
   const { user } = useAuth();
+  
+  const [theme, setTheme] = useState(() => {
+    return localStorage.getItem('kaalpatra_theme') || 'dark';
+  });
+
+  useEffect(() => {
+    document.documentElement.setAttribute('data-theme', theme);
+    localStorage.setItem('kaalpatra_theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme(prev => prev === 'dark' ? 'light' : 'dark');
+  };
 
   return (
     <div className="app-container">
-      {user && <Header />}
+      {user && <Header theme={theme} toggleTheme={toggleTheme} />}
       
       <main className="main-content">
         <Routes>
